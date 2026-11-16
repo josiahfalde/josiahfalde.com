@@ -41,7 +41,7 @@ public/
   work/                screenshots of live sites and apps (1600x1000 jpg; phone shots 780x1688)
 src/
   routes.json          THE route manifest: path, nav name, mark, title, description, blurb.
-                       Nav, Footer, home Index legend, Seo, NotFound and postbuild all read it.
+                       Nav, Footer, Seo, NotFound and postbuild all read it.
   data/contours.ts     generated contour paths (see Signature below); do not hand-edit
   index.css            design tokens (CSS vars), reveal motion, print styles
   App.tsx              routes: / story experience projects hobbies places resume contact

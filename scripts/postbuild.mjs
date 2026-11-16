@@ -46,7 +46,7 @@ writeFileSync(
 
 // /medicine and /engineering merged into /experience (2026-11-16); keep old links working.
 for (const [old, hash] of [["medicine", "#medicine"], ["engineering", "#engineering"]]) {
-  const to = `${ORIGIN}/experience/${hash}`;
+  const to = `/experience/${hash}`; // relative, so previews stay on their own host
   mkdirSync(join(dist, old), { recursive: true });
   writeFileSync(
     join(dist, old, "index.html"),

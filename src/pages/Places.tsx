@@ -32,7 +32,10 @@ const PLACES: Place[] = [
     lat: 18.23,
     side: "left",
     note: "More home than a place I have been, and the place I am always glad to get back to. My family’s ministry is based in southern Haiti.",
-    photo: { src: "/photos/photography/01.jpg", alt: "Sunrise over the Haitian coast, a boat cutting toward cliffs" },
+    photo: {
+      src: "/photos/photography/01.jpg",
+      alt: "Sunrise over the Haitian coast, a boat cutting toward cliffs",
+    },
   },
   {
     id: "dominican-republic",
@@ -106,7 +109,11 @@ function Arrow({ back = false }: { back?: boolean }) {
           : "group-hover:translate-x-0.5 group-active:translate-x-1.5"
       }`}
     >
-      {back ? <path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" /> : <path d="M4 12h15.5M13.5 5.5 20 12l-6.5 6.5" />}
+      {back ? (
+        <path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" />
+      ) : (
+        <path d="M4 12h15.5M13.5 5.5 20 12l-6.5 6.5" />
+      )}
     </svg>
   );
 }
@@ -122,7 +129,8 @@ export default function Places() {
   const place = PLACES[index];
 
   const select = (id: string) => setSel((s) => ({ id, seq: s.seq + 1 }));
-  const step = (by: number) => select(PLACES[(index + by + PLACES.length) % PLACES.length].id);
+  const step = (by: number) =>
+    select(PLACES[(index + by + PLACES.length) % PLACES.length].id);
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -139,38 +147,109 @@ export default function Places() {
     <>
       <PageHeader mark="globe" title="Where I’ve been" />
 
-      <section aria-label="Globe and places" onKeyDown={onKeyDown} className="mx-auto max-w-content px-5 sm:px-8">
+      <section
+        aria-label="Globe and places"
+        onKeyDown={onKeyDown}
+        className="mx-auto max-w-content px-5 sm:px-8"
+      >
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)] lg:gap-14">
           {/* Sized off the viewport height too, so the globe and the selected place share the first screen. */}
-          <div className="mx-auto w-full max-w-[max(17rem,calc(100svh-17rem))] lg:-mt-2">
-            <Suspense fallback={<div aria-hidden="true" className="aspect-square w-full rounded-full bg-raised" />}>
-              <Globe
-                places={PLACES}
-                active={place.id}
-                seq={sel.seq}
-                home={HOME}
-                highlight={hovered}
-                onSelect={select}
-              />
-            </Suspense>
+          <div>
+            <div className="mx-auto w-full max-w-[max(17rem,calc(100svh-17rem))] lg:-mt-2">
+              <Suspense
+                fallback={
+                  <div
+                    aria-hidden="true"
+                    className="aspect-square w-full rounded-full bg-raised"
+                  />
+                }
+              >
+                <Globe
+                  places={PLACES}
+                  active={place.id}
+                  seq={sel.seq}
+                  home={HOME}
+                  highlight={hovered}
+                  onSelect={select}
+                />
+              </Suspense>
+            </div>
+            <nav aria-label="Places" className="mt-5 lg:mt-8">
+              <ol className="-mx-2 grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6">
+                {PLACES.map((p) => {
+                  const on = p.id === place.id;
+                  return (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        onClick={() => select(p.id)}
+                        onPointerEnter={(e) =>
+                          e.pointerType === "mouse" && setHovered(p.id)
+                        }
+                        onPointerLeave={() => setHovered(null)}
+                        onFocus={() => setHovered(p.id)}
+                        onBlur={() => setHovered(null)}
+                        aria-current={on ? "true" : undefined}
+                        className="group flex min-h-11 items-center gap-2.5 px-2 text-left"
+                      >
+                        <Mark
+                          name="station"
+                          size={16}
+                          className={
+                            on
+                              ? "text-navy"
+                              : "text-navy/40 transition-colors group-hover:text-navy"
+                          }
+                        />
+                        <span
+                          className={`font-serif text-lg leading-none tracking-tight ${
+                            on
+                              ? "text-ink"
+                              : "text-ink-faint transition-colors group-hover:text-navy"
+                          }`}
+                        >
+                          {p.name}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </nav>
           </div>
 
           <div className="relative lg:pt-12">
             <div className="absolute -right-2.5 top-0 flex lg:top-12">
-              <button type="button" onClick={() => step(-1)} aria-label="Previous place" className={stepButton}>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Previous place"
+                className={stepButton}
+              >
                 <Arrow back />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next place" className={stepButton}>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Next place"
+                className={stepButton}
+              >
                 <Arrow />
               </button>
             </div>
 
             <div aria-live="polite">
               <div className="min-h-11 pr-24">
-                <h2 className="font-serif text-3xl leading-[1.15] tracking-tight sm:text-4xl">{place.name}</h2>
-                <p className="mt-2 font-mono text-xs text-ink-faint">{place.when}</p>
+                <h2 className="font-serif text-3xl leading-[1.15] tracking-tight sm:text-4xl">
+                  {place.name}
+                </h2>
+                <p className="mt-2 font-mono text-xs text-ink-faint">
+                  {place.when}
+                </p>
               </div>
-              <p className="mt-5 max-w-md leading-relaxed text-ink-soft">{place.note}</p>
+              <p className="mt-5 max-w-md leading-relaxed text-ink-soft">
+                {place.note}
+              </p>
               {place.photo && (
                 <PhotoSlot
                   key={place.photo.src}
@@ -182,41 +261,6 @@ export default function Places() {
             </div>
           </div>
         </div>
-
-        <nav aria-label="Places" className="mt-10 lg:mt-12">
-          <ol className="-mx-2 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-7">
-            {PLACES.map((p) => {
-              const on = p.id === place.id;
-              return (
-                <li key={p.id}>
-                  <button
-                    type="button"
-                    onClick={() => select(p.id)}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(p.id)}
-                    onPointerLeave={() => setHovered(null)}
-                    onFocus={() => setHovered(p.id)}
-                    onBlur={() => setHovered(null)}
-                    aria-current={on ? "true" : undefined}
-                    className="group flex min-h-11 items-center gap-2.5 px-2 text-left"
-                  >
-                    <Mark
-                      name="station"
-                      size={16}
-                      className={on ? "text-navy" : "text-navy/40 transition-colors group-hover:text-navy"}
-                    />
-                    <span
-                      className={`font-serif text-lg leading-none tracking-tight ${
-                        on ? "text-ink" : "text-ink-faint transition-colors group-hover:text-navy"
-                      }`}
-                    >
-                      {p.name}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
       </section>
     </>
   );

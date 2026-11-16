@@ -51,6 +51,12 @@ export default function Experience() {
 
           <Reveal>
             <article className="mt-16 grid items-center gap-8 sm:mt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-14">
+              <PhotoSlot
+                src="/photos/translator.jpg"
+                alt="Josiah, stethoscope around his neck and notebook in hand, listening to a patient during a consultation in a mobile clinic tent"
+                label="Mobile clinic"
+                className="aspect-[16/10] lg:order-2"
+              />
               <div className="space-y-10 lg:order-1">
                 <Item large title="Medical translator" when="2018 to present, Haiti and the Dominican Republic">
                   Translated in Haitian Creole for physicians, PAs, and NPs across 15+ rural mobile
@@ -60,12 +66,6 @@ export default function Experience() {
                   40+ hours shadowing Dr. Matthew Butters.
                 </Item>
               </div>
-              <PhotoSlot
-                src="/photos/translator.jpg"
-                alt="Josiah, stethoscope around his neck and notebook in hand, listening to a patient during a consultation in a mobile clinic tent"
-                label="Mobile clinic"
-                className="aspect-[16/10] lg:order-2"
-              />
             </article>
           </Reveal>
 
