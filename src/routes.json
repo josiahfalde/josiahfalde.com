@@ -4,39 +4,31 @@
     "name": "Home",
     "mark": "summit",
     "title": "Josiah Falde, engineer heading into medicine",
-    "description": "Josiah Falde is a mechanical engineering graduate, EMT, and aspiring osteopathic physician with hands-on surgical and clinic experience in Haiti and the Dominican Republic. Engineering gave me the foundation; medicine gives it a purpose.",
+    "description": "Josiah Falde is a mechanical engineering graduate and aspiring osteopathic physician with hands-on surgical and clinic experience in Haiti and the Dominican Republic. Engineering gave me the foundation; medicine gives it a purpose.",
     "blurb": ""
   },
   {
     "path": "/story",
     "name": "Story",
     "mark": "summit",
-    "title": "The story | Josiah Falde",
+    "title": "Story | Josiah Falde",
     "description": "Why a mechanical engineer is heading to medical school: an earthquake, a rebuilt hospital, and the mobile clinics of southern Haiti and the Dominican Republic.",
     "blurb": "Why an engineer is heading to medicine"
   },
   {
-    "path": "/medicine",
-    "name": "Medicine",
+    "path": "/experience",
+    "name": "Experience",
     "mark": "station",
-    "title": "Medicine | Josiah Falde",
-    "description": "Surgical first assist in rural Haiti, medical translation in mobile clinics since 2018, NREMT-B certification, and clinical shadowing.",
-    "blurb": "Surgery, clinics, and EMT work"
-  },
-  {
-    "path": "/engineering",
-    "name": "Engineering",
-    "mark": "structure",
-    "title": "Engineering | Josiah Falde",
-    "description": "B.S. in Mechanical Engineering, first-place capstone, FE exam passed, a competition vehicle's electrical system, and 3D-printed hospital models.",
-    "blurb": "Degree, capstone, and the toolbox"
+    "title": "Experience | Josiah Falde",
+    "description": "Surgical first assist in rural Haiti, medical translation in mobile clinics since 2018, a B.S. in Mechanical Engineering, a first-place capstone, and the FE exam.",
+    "blurb": "Medicine and engineering"
   },
   {
     "path": "/projects",
     "name": "Projects",
     "mark": "cairn",
     "title": "Projects | Josiah Falde",
-    "description": "Parakaleo EMR offline clinic charting, Flywheel options analytics, FareScout, Macro Tracker, and Vaultfall: the software Josiah Falde builds and runs.",
+    "description": "ReferDPC cash prices for care in all 50 states, Parakaleo EMR offline clinic charting, and the other software Josiah Falde builds and runs.",
     "blurb": "Software I build and run"
   },
   {
@@ -60,7 +52,7 @@
     "name": "Resume",
     "mark": "flag",
     "title": "Resume | Josiah Falde",
-    "description": "Education, clinical experience, engineering work, projects, and certifications for Josiah Falde, B.S. Mechanical Engineering and NREMT-B.",
+    "description": "Education, clinical experience, engineering work, projects, and certifications for Josiah Falde, B.S. Mechanical Engineering.",
     "blurb": "Education, experience, certifications"
   },
   {

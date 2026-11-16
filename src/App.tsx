@@ -5,8 +5,7 @@ import Footer from "./components/Footer";
 import Seo from "./components/Seo";
 import Home from "./pages/Home";
 import Story from "./pages/Story";
-import Medicine from "./pages/Medicine";
-import Engineering from "./pages/Engineering";
+import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
 import Hobbies from "./pages/Hobbies";
 import Places from "./pages/Places";
@@ -34,8 +33,10 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/story" element={<Story />} />
-          <Route path="/medicine" element={<Medicine />} />
-          <Route path="/engineering" element={<Engineering />} />
+          <Route path="/experience" element={<Experience />} />
+          {/* Medicine and Engineering merged into Experience (2026-11-16). */}
+          <Route path="/medicine" element={<Navigate to="/experience" replace />} />
+          <Route path="/engineering" element={<Navigate to="/experience" replace />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/hobbies" element={<Hobbies />} />
           <Route path="/places" element={<Places />} />

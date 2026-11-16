@@ -5,7 +5,7 @@ export default function Contact() {
     <>
       <PageHeader
         mark="pin"
-        title="Get in touch"
+        title="Contact"
       />
       <div className="mx-auto max-w-content px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">

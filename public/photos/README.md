@@ -9,18 +9,17 @@ the site looks finished either way.
 
 | Filename                  | Where it appears                        |
 | ------------------------- | --------------------------------------- |
-| `headshot.jpg`            | Home, below the map, 4:5 portrait frame |
+| `headshot.jpg`            | Home hero, beside the name, 4:5 frame   |
 | `clinic.jpg`              | /story, sticky sidebar, 4:5 frame       |
-| `capstone-team.jpg`       | /engineering, capstone, landscape       |
-| `capstone-presenting.jpg` | /engineering, capstone, tall frame      |
-| `surgical.jpg`            | /medicine, surgical first assist, 16:10 |
-| `translator.jpg`          | /medicine, medical translator, 16:10    |
+| `capstone-team.jpg`       | /experience, capstone, landscape       |
+| `capstone-presenting.jpg` | /experience, capstone, tall frame      |
+| `surgical.jpg`            | /experience, surgical first assist, 16:10 |
+| `translator.jpg`          | /experience, medical translator, 16:10    |
 
 ## Open slots (drop a file and it appears)
 
 | Filename                          | Where it appears                     | Suggested content                        |
 | --------------------------------- | ------------------------------------ | ---------------------------------------- |
-| `prints.jpg`                      | /engineering, hospital scale models  | Printed models or printer at work (16:9) |
 | `photography/01.jpg` to `06.jpg`  | /hobbies, photography gallery        | Six favorite shots; tiles crop to square (center crop), any orientation works |
 
 ## Places page (`/places`)

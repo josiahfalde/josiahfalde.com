@@ -67,6 +67,11 @@ const ENGINEERING: Entry[] = [
 
 const PROJECTS: Entry[] = [
   {
+    when: "Live",
+    title: "ReferDPC",
+    body: "Cash prices for scans, labs and surgery in all 50 states, as posted by each provider, with a directory of direct primary care clinics. referdpc.com.",
+  },
+  {
     when: "In use",
     title: "Parakaleo EMR",
     body: "Offline-first medical charting for mobile clinics: iPads on a local Raspberry Pi server, fully functional with no internet. Gives clinic patients a lasting medical record. Built with a nurse and a cybersecurity specialist.",
@@ -129,12 +134,11 @@ export default function Resume() {
         <PageHeader
           mark="flag"
           title="Resume"
-          lead="Mechanical engineering graduate and EMT, preparing to apply to osteopathic medical schools."
         >
           <button
             type="button"
             onClick={() => window.print()}
-            className="mt-6 text-sm font-medium text-navy transition-colors hover:text-ink"
+            className="mt-5 text-sm font-medium text-navy transition-colors hover:text-ink"
           >
             Print this page
           </button>
@@ -145,7 +149,7 @@ export default function Resume() {
         <header className="hidden print:block">
           <h1 className="font-serif text-3xl tracking-tight">Josiah Falde</h1>
           <p className="mt-1 text-sm text-ink-soft">
-            Mechanical engineering graduate, EMT. josiahfalde@proton.me. josiahfalde.com
+            Mechanical engineering graduate. josiahfalde@proton.me. josiahfalde.com
           </p>
         </header>
 
@@ -173,8 +177,7 @@ export default function Resume() {
 
           <aside className="space-y-8 lg:pt-1 print:space-y-5">
             <Side heading="Certifications">
-              <p>NREMT-B, Emergency Medical Technician (RC Health Services, 2024)</p>
-              <p className="mt-1">FE exam, passed</p>
+              <p>FE exam, passed</p>
             </Side>
             <Side heading="Skills">
               <p>SolidWorks, AutoCAD, 3D printing, MATLAB</p>

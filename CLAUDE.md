@@ -1,7 +1,8 @@
 # josiahfalde.com
 
-Personal site for Josiah Falde: mechanical engineering graduate, EMT, aspiring
-osteopathic physician. Multi-page (since 2026-09-01). The unifying narrative is
+Personal site for Josiah Falde: mechanical engineering graduate and aspiring
+osteopathic physician (never call him an EMT anywhere on the site; owner's rule,
+2026-10-27). Multi-page (since 2026-09-01). The unifying narrative is
 "engineer heading into medicine"; the thesis line ("Engineering gave me the
 foundation; medicine gives it a purpose.") is the one sentence deliberately
 shared with his AACOMAS personal statement. Do NOT copy any other sentence from
@@ -43,8 +44,9 @@ src/
                        Nav, Footer, home Index legend, Seo, NotFound and postbuild all read it.
   data/contours.ts     generated contour paths (see Signature below); do not hand-edit
   index.css            design tokens (CSS vars), reveal motion, print styles
-  App.tsx              routes: / story medicine engineering projects hobbies places resume contact
-                       (/sites redirects to /projects; /websites -> josiahfaldeweb.com; * = NotFound)
+  App.tsx              routes: / story experience projects hobbies places resume contact
+                       (/medicine and /engineering merged into /experience 2026-11-16, old URLs redirect;
+                       /sites redirects to /projects; /websites -> josiahfaldeweb.com; * = NotFound)
   components/          Nav (desktop links from lg, Menu panel below), Footer, PageHeader, Mark (symbol set),
                        Contour (the map), Globe (/places, lazy-loaded), PhotoSlot, SiteCard (+ Ext arrow, optional drawn `visual`),
                        ClinicSchematic (Parakaleo EMR figure, used on / and /projects),
@@ -95,6 +97,15 @@ a `<Route>` in `App.tsx`. Everything else picks it up.
 - Design law: invoke the `antislop` skill (~/.claude/skills/antislop) before any UI work and check new work against it.
 
 ## Content rules (owner's explicit choices)
+
+- **Keep it short** (owner, 2026-11-16: "too much wording, overwhelming"). Each
+  fact has one home; other pages link to it instead of retelling it. Page
+  titles are plain labels (Story, Experience, Projects), not slogans. Home has
+  no stats row and no page index (the nav already lists the pages).
+- **Projects order** (owner, 2026-11-16): ReferDPC and Parakaleo EMR lead, large,
+  on / and /projects. Gr-8, Flywheel and FareScout sit in a small row below.
+  Vaultfall and Macro Tracker are off the site. ReferDPC copy states no counts
+  (they change with every data build) and no plans or prices.
 
 - Contact = `josiahfalde@proton.me` + LinkedIn + personal Instagram
   (`@josiahfalde`, added 2026-09-04) on personal pages. The music account

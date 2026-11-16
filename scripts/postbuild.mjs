@@ -44,6 +44,17 @@ writeFileSync(
 `,
 );
 
+// /medicine and /engineering merged into /experience (2026-11-16); keep old links working.
+for (const [old, hash] of [["medicine", "#medicine"], ["engineering", "#engineering"]]) {
+  const to = `${ORIGIN}/experience/${hash}`;
+  mkdirSync(join(dist, old), { recursive: true });
+  writeFileSync(
+    join(dist, old, "index.html"),
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Experience | Josiah Falde</title><link rel="canonical" href="${ORIGIN}/experience/"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace("${to}")</script></head><body><a href="${to}">Experience</a></body></html>
+`,
+  );
+}
+
 // sitemap.xml + robots.txt for Search Console (added 2026-10-06), same URLs as the canonicals
 const today = new Date().toISOString().slice(0, 10);
 const urls = routes.map((r) => ORIGIN + (r.path === "/" ? "/" : r.path + "/"));
