@@ -1,9 +1,8 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useState, type KeyboardEvent } from "react";
 import type { GlobePlace } from "../components/Globe";
 import Mark from "../components/Mark";
 import PageHeader from "../components/PageHeader";
 import PhotoSlot from "../components/PhotoSlot";
-import Reveal from "../components/Reveal";
 
 // d3-geo and the coastline data only load on this page.
 const Globe = lazy(() => import("../components/Globe"));
@@ -13,12 +12,15 @@ interface Place extends GlobePlace {
   when: string;
   note: string;
   /**
-   * Root-relative photo paths (public/photos/...). Leave empty until there
-   * are real shots; the entry then renders as text only, never as an empty
-   * frame. See public/photos/README.md for the drop-in slots.
+   * Root-relative photo path (public/photos/...). Leave it out until there is
+   * a real shot; the place then reads as text only, never as an empty frame.
+   * See public/photos/README.md for the drop-in slots.
    */
-  photos: { src: string; alt: string; portrait?: boolean }[];
+  photo?: { src: string; alt: string; portrait?: boolean };
 }
+
+/** The route on the globe is drawn from here to whichever place is selected. */
+const HOME = "haiti";
 
 const PLACES: Place[] = [
   {
@@ -29,8 +31,8 @@ const PLACES: Place[] = [
     lon: -72.53,
     lat: 18.23,
     side: "left",
-    note: "More home than a place I have been, and the place I am always glad to get back to. My family's ministry is based in southern Haiti; the mobile clinics, the rebuilt hospital, and the contour map on this site's front page (the coast at Cayes-Jacmel) all come from here.",
-    photos: [{ src: "/photos/photography/01.jpg", alt: "Sunrise over the Haitian coast, a boat cutting toward cliffs" }],
+    note: "More home than a place I have been, and the place I am always glad to get back to. My family’s ministry is based in southern Haiti.",
+    photo: { src: "/photos/photography/01.jpg", alt: "Sunrise over the Haitian coast, a boat cutting toward cliffs" },
   },
   {
     id: "dominican-republic",
@@ -40,13 +42,11 @@ const PLACES: Place[] = [
     lon: -70.3,
     lat: 18.9,
     note: "The other half of the island, and a place I have come to love: mobile clinics and church plants with Parakaleo, translating between patients and providers, and a lot of good days in between.",
-    photos: [
-      {
-        src: "/photos/clinic.jpg",
-        alt: "Josiah preaching at a church plant during a medical clinic in the Dominican Republic",
-        portrait: true,
-      },
-    ],
+    photo: {
+      src: "/photos/clinic.jpg",
+      alt: "Josiah preaching at a church plant during a medical clinic in the Dominican Republic",
+      portrait: true,
+    },
   },
   {
     id: "states",
@@ -55,8 +55,7 @@ const PLACES: Place[] = [
     when: "Deputation",
     lon: -98.5,
     lat: 39.5,
-    note: "Most of these came on deputation, traveling with my family from church to church across the country to raise support for the work in Haiti. Long drives, a lot of the country seen through a windshield, and I would do it all again. Six to go.",
-    photos: [],
+    note: "Most of these came on deputation, traveling with my family from church to church to raise support for the work in Haiti. Long drives, a lot of the country seen through a windshield, and I would do it all again.",
   },
   {
     id: "norway",
@@ -66,7 +65,6 @@ const PLACES: Place[] = [
     lon: 8.5,
     lat: 61.5,
     note: "The trip I took right after graduating, a senior trip of sorts. It did not disappoint.",
-    photos: [],
   },
   {
     id: "alaska",
@@ -77,7 +75,6 @@ const PLACES: Place[] = [
     lat: 63.5,
     side: "left",
     note: "My high school senior trip, and still one of my favorites.",
-    photos: [],
   },
   {
     id: "spain-france",
@@ -86,129 +83,140 @@ const PLACES: Place[] = [
     when: "Sibling trip",
     lon: 0.5,
     lat: 43.0,
-    note: "A sibling trip: Madrid, up to Santander, over the border to Biarritz, and plenty of stops in between, with a visit to missionary friends we love in Spain along the way.",
-    photos: [],
+    note: "Madrid, up to Santander, over the border to Biarritz, and plenty of stops in between, with a visit to missionary friends we love in Spain along the way.",
   },
 ];
 
-/** Photo strip: 1 wide shot fills the width; 2 sit side by side; 3 go portrait. */
-function Photos({ place }: { place: Place }) {
-  const n = place.photos.length;
-  const cols = n === 1 ? "" : n === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3";
-  const aspect = n === 1 ? "aspect-[3/2] sm:aspect-[21/9]" : n === 2 ? "aspect-[3/2]" : "aspect-[4/5]";
+/** A drawn arrow on the Mark grid (stroke 1.5, round caps). */
+function Arrow({ back = false }: { back?: boolean }) {
   return (
-    <ul className={`grid gap-3 sm:gap-4 ${cols}`}>
-      {place.photos.map((ph, i) => (
-        <li key={ph.src}>
-          <PhotoSlot src={ph.src} alt={ph.alt} label={`${place.name}, ${i + 1} / ${n}`} className={aspect} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Caption({ place, className = "" }: { place: Place; className?: string }) {
-  return (
-    <div className={className}>
-      <h2 className="font-serif text-3xl tracking-tight">{place.name}</h2>
-      <p className="mt-2 font-mono text-xs text-ink-faint">{place.when}</p>
-    </div>
-  );
-}
-
-/** One entry per place. Wide photos sit above the note; a single portrait
- *  photo sits beside it; no photos yet means the note stands on its own. */
-function Entry({ place }: { place: Place }) {
-  const single = place.photos.length === 1 ? place.photos[0] : null;
-  if (single?.portrait) {
-    return (
-      <article id={place.id} className="grid gap-6 scroll-mt-24 sm:grid-cols-[1fr_1.7fr] sm:gap-10 lg:grid-cols-[1fr_1.2fr_1.4fr]">
-        <PhotoSlot src={single.src} alt={single.alt} className="aspect-[4/5] w-full max-w-md" />
-        <Caption place={place} className="sm:pt-1" />
-        <p className="max-w-xl leading-relaxed text-ink-soft sm:col-start-2 lg:col-start-3 lg:pt-1">{place.note}</p>
-      </article>
-    );
-  }
-  return (
-    <article id={place.id} className="scroll-mt-24">
-      {place.photos.length > 0 && <Photos place={place} />}
-      <div className={`grid gap-3 sm:grid-cols-[1fr_1.7fr] sm:gap-10 ${place.photos.length ? "mt-5 sm:mt-6" : ""}`}>
-        <Caption place={place} />
-        <p className="max-w-xl leading-relaxed text-ink-soft sm:pt-1">{place.note}</p>
-      </div>
-    </article>
+    <svg
+      aria-hidden="true"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`transition-transform duration-150 motion-reduce:transition-none ${
+        back
+          ? "group-hover:-translate-x-0.5 group-active:-translate-x-1.5"
+          : "group-hover:translate-x-0.5 group-active:translate-x-1.5"
+      }`}
+    >
+      {back ? <path d="M20 12H4.5M10.5 5.5 4 12l6.5 6.5" /> : <path d="M4 12h15.5M13.5 5.5 20 12l-6.5 6.5" />}
+    </svg>
   );
 }
 
 export default function Places() {
-  const [active, setActive] = useState<string | null>(null);
-  const current = PLACES.find((p) => p.id === active);
+  // `seq` bumps on every pick so the globe flies back even to the place already selected.
+  const [sel, setSel] = useState({ id: HOME, seq: 0 });
+  const [hovered, setHovered] = useState<string | null>(null);
+  const index = Math.max(
+    0,
+    PLACES.findIndex((p) => p.id === sel.id),
+  );
+  const place = PLACES[index];
+
+  const select = (id: string) => setSel((s) => ({ id, seq: s.seq + 1 }));
+  const step = (by: number) => select(PLACES[(index + by + PLACES.length) % PLACES.length].id);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === "ArrowRight") step(1);
+    else if (e.key === "ArrowLeft") step(-1);
+    else return;
+    e.preventDefault();
+  };
+
+  const stepButton =
+    "group flex h-11 w-11 items-center justify-center text-navy/60 transition-colors hover:text-navy active:text-navy";
 
   return (
     <>
-      <PageHeader
-        mark="globe"
-        title="Where I’ve been"
-        lead="I love traveling, and I’ve been blessed to do a lot of it. Most came with the work: my family’s ministry took us through Haiti, the Dominican Republic, and forty-four states. The rest I went for the joy of going."
-      />
+      <PageHeader mark="globe" title="Where I’ve been" />
 
-      {/* The globe and its index */}
-      <section aria-label="Map of places" className="mx-auto max-w-content px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
-          <Reveal>
-            <div className="mx-auto w-full max-w-[720px]">
-              <Suspense fallback={<div aria-hidden="true" className="aspect-square w-full rounded-full bg-raised" />}>
-                <Globe places={PLACES} active={active} onSelect={setActive} />
-              </Suspense>
-              <p className="mt-4 text-center font-mono text-[11px] text-ink-faint" aria-live="polite">
-                {current ? `${current.name}. ${current.when}.` : "Drag to spin. Pick a place to center it."}
-              </p>
+      <section aria-label="Globe and places" onKeyDown={onKeyDown} className="mx-auto max-w-content px-5 sm:px-8">
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)] lg:gap-14">
+          {/* Sized off the viewport height too, so the globe and the selected place share the first screen. */}
+          <div className="mx-auto w-full max-w-[max(17rem,calc(100svh-17rem))] lg:-mt-2">
+            <Suspense fallback={<div aria-hidden="true" className="aspect-square w-full rounded-full bg-raised" />}>
+              <Globe
+                places={PLACES}
+                active={place.id}
+                seq={sel.seq}
+                home={HOME}
+                highlight={hovered}
+                onSelect={select}
+              />
+            </Suspense>
+          </div>
+
+          <div className="relative lg:pt-12">
+            <div className="absolute -right-2.5 top-0 flex lg:top-12">
+              <button type="button" onClick={() => step(-1)} aria-label="Previous place" className={stepButton}>
+                <Arrow back />
+              </button>
+              <button type="button" onClick={() => step(1)} aria-label="Next place" className={stepButton}>
+                <Arrow />
+              </button>
             </div>
-          </Reveal>
 
-          <Reveal delay={100}>
-            <ol>
-              {PLACES.map((p) => {
-                const on = p.id === active;
-                return (
-                  <li key={p.id}>
-                    <button
-                      type="button"
-                      onClick={() => setActive(p.id)}
-                      aria-pressed={on}
-                      className="group flex w-full items-center gap-3.5 rounded-md px-3 py-3 text-left transition-colors hover:bg-raised"
-                    >
-                      <Mark
-                        name="station"
-                        className={on ? "text-navy" : "text-navy/45 transition-colors group-hover:text-navy"}
-                      />
-                      <span
-                        className={`font-serif text-xl leading-none tracking-tight sm:text-2xl ${
-                          on ? "text-navy" : "text-ink transition-colors group-hover:text-navy"
-                        }`}
-                      >
-                        {p.name}
-                      </span>
-                      <span className="ml-auto shrink-0 pl-4 font-mono text-xs text-ink-faint">{p.when}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </Reveal>
+            <div aria-live="polite">
+              <div className="min-h-11 pr-24">
+                <h2 className="font-serif text-3xl leading-[1.15] tracking-tight sm:text-4xl">{place.name}</h2>
+                <p className="mt-2 font-mono text-xs text-ink-faint">{place.when}</p>
+              </div>
+              <p className="mt-5 max-w-md leading-relaxed text-ink-soft">{place.note}</p>
+              {place.photo && (
+                <PhotoSlot
+                  key={place.photo.src}
+                  src={place.photo.src}
+                  alt={place.photo.alt}
+                  className={`mt-6 ${place.photo.portrait ? "aspect-[3/4] w-52" : "aspect-[4/3] w-full max-w-md"}`}
+                />
+              )}
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* One entry per place: the photos first, then a short note */}
-      <section
-        aria-label="Places"
-        className="mx-auto mt-24 max-w-content space-y-20 px-5 sm:mt-32 sm:space-y-28 sm:px-8"
-      >
-        {PLACES.map((p) => (
-          <Reveal key={p.id}>
-            <Entry place={p} />
-          </Reveal>
-        ))}
+        <nav aria-label="Places" className="mt-10 lg:mt-12">
+          <ol className="-mx-2 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-7">
+            {PLACES.map((p) => {
+              const on = p.id === place.id;
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => select(p.id)}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(p.id)}
+                    onPointerLeave={() => setHovered(null)}
+                    onFocus={() => setHovered(p.id)}
+                    onBlur={() => setHovered(null)}
+                    aria-current={on ? "true" : undefined}
+                    className="group flex min-h-11 items-center gap-2.5 px-2 text-left"
+                  >
+                    <Mark
+                      name="station"
+                      size={16}
+                      className={on ? "text-navy" : "text-navy/40 transition-colors group-hover:text-navy"}
+                    />
+                    <span
+                      className={`font-serif text-lg leading-none tracking-tight ${
+                        on ? "text-ink" : "text-ink-faint transition-colors group-hover:text-navy"
+                      }`}
+                    >
+                      {p.name}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
       </section>
     </>
   );

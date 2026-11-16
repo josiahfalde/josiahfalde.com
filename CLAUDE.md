@@ -70,12 +70,16 @@ a `<Route>` in `App.tsx`. Everything else picks it up.
 - **Marks**: `Mark.tsx` is the site's own symbol set (summit, station,
   structure, cairn, hex, viewpoint, globe, flag, pin), one per page, drawn like
   survey marks. No icon packs.
-- **Globe** (`/places`, added 2026-09-10, merged and DEPLOYED the same day): an orthographic globe in the same map
-  language (d3-geo + Natural Earth 1:110m land from `world-atlas`, fetched as
-  an asset; topojson-client). Drag / arrow keys to spin, idle spin until first
-  touch, click a place in the index or on the globe to fly to it. Places, copy
-  and photo lists live in `src/pages/Places.tsx`; entries without photos render
-  as text only (see public/photos/README.md).
+- **Globe** (`/places`; rebuilt 2026-11-16): an orthographic globe in the same map
+  language, drawn to a canvas (d3-geo + Natural Earth 1:110m land from
+  `world-atlas`; topojson-client). The globe is the page: one place shows at a
+  time beside it (name, when-line, note, photo), picked from a mark, the index
+  line under the globe, the prev/next arrows or Left/Right keys. Drag spins it
+  with momentum; a vertical swipe on a phone still scrolls the page
+  (`touch-action: pan-y`). Faint lines run from Haiti to every place and a
+  dotted route draws to the selected one. No zoom (110m coastlines) and no
+  state shading. Places, copy and photos live in `src/pages/Places.tsx`;
+  entries without photos render as text only (see public/photos/README.md).
 - **Palette** (CSS vars in `src/index.css`, RGB triplets consumed by Tailwind
   as `paper/raised/ink/ink-soft/ink-faint/line/navy`): warm paper + ink with
   blueprint navy `#1D3A57` as the SINGLE accent (owner's call 2026-09-02: the
