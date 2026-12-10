@@ -36,7 +36,7 @@ that essay onto this site.
 index.html             base meta/OG tags (rewritten per route at build), pre-paint theme script
 scripts/postbuild.mjs  per-route static HTML + 404.html
 public/
-  CNAME, favicon.svg, og.png
+  CNAME, favicon.svg, og.jpg (link-preview card; redraw with `python scripts/og.py`)
   photos/              drop-in photo slots, see photos/README.md
   work/                screenshots of live sites and apps (1600x1000 jpg; phone shots 780x1688)
 src/
